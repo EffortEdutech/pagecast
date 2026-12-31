@@ -3,6 +3,7 @@
  * Sprint 2: books + characters CRUD
  * Sprint 3: chapters, scenes, blocks handled in blocks.ts
  */
+import { toContentType } from '@pagecast/core'
 import { createClient } from './client'
 import type { Story, Character } from '@/types'
 
@@ -67,7 +68,7 @@ export function dbBookToStory(book: DbBook, characters: DbCharacter[] = []): Sto
     coverImage: book.cover_emoji,
     coverGradient: book.cover_gradient,
     language: book.language ?? 'en',
-    contentType: (book.content_type ?? 'cast') as Story['contentType'],
+    contentType: toContentType(book.content_type),
     schemaVersion: book.schema_version ?? undefined,
     languages: book.languages as Story['languages'],
     level: book.level ?? undefined,

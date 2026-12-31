@@ -9,6 +9,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      '@pagecast/core': path.resolve(__dirname, '../../packages/core/src/index.ts'),
     },
   },
 })

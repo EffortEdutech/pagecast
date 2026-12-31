@@ -1,32 +1,13 @@
-// ─── PageCast Shared Types ────────────────────────────────────────────────────
+import type { BlockType, ContentType, LanguagePackPracticeMode, ContentLanguage, ContentLanguages, LanguagePackLearning } from '@pagecast/core'
+export type { BlockType, ContentType, LanguagePackPracticeMode, ContentLanguage, ContentLanguages, LanguagePackLearning }
 
-export type BlockType = 'narration' | 'dialogue' | 'thought' | 'quote' | 'pause' | 'sfx'
+// ─── PageCast Shared Types ────────────────────────────────────────────────────
 
 export type VoiceSource = 'ai' | 'upload' | 'none'
 
 export type ReaderMode = 'reading' | 'audiobook' | 'cinematic'
 
 export type StoryStatus = 'draft' | 'published' | 'archived'
-export type ContentType = 'cast' | 'language_pack'
-export type LanguagePackPracticeMode = 'pause_and_speak'
-
-export interface ContentLanguage {
-  code: string
-  label?: string
-}
-
-export interface ContentLanguages {
-  source?: ContentLanguage
-  target?: ContentLanguage
-}
-
-export interface LanguagePackLearning {
-  role?: 'model' | 'translation' | 'instruction' | 'prompt' | 'answer' | 'review'
-  pairedBlockId?: string
-  practice?: 'listen' | 'repeat' | 'speak' | 'learner_turn' | 'recall'
-  register?: 'casual' | 'neutral' | 'polite' | 'formal'
-  phraseId?: string
-}
 
 // ─── Character ────────────────────────────────────────────────────────────────
 

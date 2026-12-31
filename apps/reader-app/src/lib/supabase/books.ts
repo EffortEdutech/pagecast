@@ -2,6 +2,7 @@
  * Reader-app Supabase data layer — published books
  * Fetches published books + full story content for the reader engine
  */
+import { toContentType } from '@pagecast/core'
 import { createClient } from './client'
 import type { Story, Character, Chapter, Scene, StoryBlock, BlockType } from '@/types'
 
@@ -142,7 +143,7 @@ function dbToStory(book: DbBook, chars: DbCharacter[], chapters: Chapter[] = [])
     coverGradient: book.cover_gradient || pickGradient(book.id),
     coverImage: book.cover_emoji || undefined,
     language: book.language ?? 'en',
-    contentType: book.content_type === 'language_pack' ? 'language_pack' : 'cast',
+    contentType: toContentType(book.content_type),
     schemaVersion: book.schema_version ?? undefined,
     languages: book.languages ?? undefined,
     level: book.level ?? undefined,
