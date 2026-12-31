@@ -341,3 +341,16 @@ NEXT_PUBLIC_API_URL=          # Render backend URL — fill when Render is live
 | M.4 | Character lock + H3 reference images (portrait + full-body) | ⬜ | Phase 4 |
 | M.5 | Scene job manifests + runner adapter | ⬜ | Phase 5 · Maestro = local Pinokio app (port 42003 API); copy AI Economy submission-record pattern; capture one image-mode payload. Image-only (no Maestro voices). Licence gate: H3 / Qwen blocked, Klein unchecked |
 | M.6 | Publish packager + Studio import of `cast.public.json` | ⬜ | Phase 6 · only Studio code change |
+
+## Cast Format groundwork
+
+> Design: `docs/CAST_FORMAT_ARCHITECTURE.md`
+
+| ID | Task | Status | Notes |
+|---|---|---|---|
+| CF.1 | Shared `@pagecast/core` package | ✅ | On `main` |
+| CF.2 | Format registry, data fields, Novel player behind it | 🔧 | Branch `feat/cast-format-registry`; apply `023_cast_format.sql` |
+| CF.3 | Language format | ⬜ | |
+| CF.4 | Comic editor and player | ⬜ | |
+| CF.5 | Release check across Novel, Language, Comic | ⬜ | |
+| CF.6 | Bedbook | ⬜ | After first release |

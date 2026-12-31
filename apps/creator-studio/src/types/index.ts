@@ -127,6 +127,8 @@ export interface Story {
   description: string
   coverImage?: string
   language: string
+  castFormat?: string
+  formatVersion?: number
   contentType?: ContentType
   schemaVersion?: string
   languages?: ContentLanguages

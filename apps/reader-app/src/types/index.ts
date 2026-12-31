@@ -38,6 +38,8 @@ export interface Chapter { id: string; title: string; order: number; scenes: Sce
 export interface Story {
   id: string; title: string; description: string
   coverGradient?: string; coverImage?: string; language: string
+  castFormat?: string
+  formatVersion?: number
   contentType?: ContentType; schemaVersion?: string; languages?: ContentLanguages
   level?: string; practiceMode?: LanguagePackPracticeMode
   price: number; isFree?: boolean; hasMusic: boolean; hasSfx: boolean

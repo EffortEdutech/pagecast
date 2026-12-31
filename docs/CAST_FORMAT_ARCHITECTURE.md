@@ -83,20 +83,18 @@ Comic note: `COMIC_MODE_PLAN.md` assumed no Studio or Reader changes. This propo
 ## 7. Code layout
 
 ```text
-packages/
-  core/                 shared types, parser, registry contract
-  formats/
-    novel/    { schema, studio, reader }
-    language/ { schema, studio, reader }
-    comic/    { schema, studio, reader }
-    bedbook/  { schema, studio, reader }
+packages/core/src/formats/              format rules: id, version, blocks, media, publish checks
+apps/reader-app/src/components/formats/ how each format plays
+apps/creator-studio/src/                how each format is made
 ```
 
-Studio imports only `studio` entry points and Reader only `reader` ones, loaded on demand.
+Format rules are shared. Players and editors live inside their own app, because shared packages cannot declare npm dependencies such as React. The Reader picks a player from the Cast's format and can load each one on demand once there is more than one.
 
 Apps reach shared code through a TypeScript path alias (`@pagecast/core`) and Next's `externalDir` option. npm workspaces stay switched off, so each app keeps installing and building on its own. Shared packages therefore cannot declare npm dependencies of their own.
 
 ## 8. Order of work
+
+**Progress:** steps 0 and 1 are on `main`. Step 2 is built and awaiting review; `docs/migrations/023_cast_format.sql` has not been applied to the live database. Studio gets its own format dispatch in step 4, when a second editor exists. The `CastFormat:` source header arrives with steps 3 and 4.
 
 **First release: Novel, Language and Comic.** Bedbook follows it.
 

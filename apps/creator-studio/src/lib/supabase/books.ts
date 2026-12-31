@@ -18,6 +18,8 @@ export interface DbBook {
   cover_gradient: string
   cover_emoji: string
   language: string | null
+  cast_format?: string | null
+  format_version?: number | null
   content_type?: string | null
   schema_version?: string | null
   languages?: Record<string, unknown> | null
@@ -68,6 +70,8 @@ export function dbBookToStory(book: DbBook, characters: DbCharacter[] = []): Sto
     coverImage: book.cover_emoji,
     coverGradient: book.cover_gradient,
     language: book.language ?? 'en',
+    castFormat: book.cast_format ?? undefined,
+    formatVersion: book.format_version ?? undefined,
     contentType: toContentType(book.content_type),
     schemaVersion: book.schema_version ?? undefined,
     languages: book.languages as Story['languages'],

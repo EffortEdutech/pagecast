@@ -94,6 +94,7 @@ interface DbBook {
   guest_access: boolean | null; guest_access_rank: number | null; guest_access_label: string | null
   language: string | null
   content_type: string | null; schema_version: string | null
+  cast_format?: string | null; format_version?: number | null
   languages: { source?: { code: string; label?: string }; target?: { code: string; label?: string } } | null
   level: string | null; practice_mode: string | null
   estimated_time: string | null; created_at: string
@@ -143,6 +144,8 @@ function dbToStory(book: DbBook, chars: DbCharacter[], chapters: Chapter[] = [])
     coverGradient: book.cover_gradient || pickGradient(book.id),
     coverImage: book.cover_emoji || undefined,
     language: book.language ?? 'en',
+    castFormat: book.cast_format ?? undefined,
+    formatVersion: book.format_version ?? undefined,
     contentType: toContentType(book.content_type),
     schemaVersion: book.schema_version ?? undefined,
     languages: book.languages ?? undefined,

@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import { useParams, useRouter } from 'next/navigation'
+import { resolveCastFormat } from '@pagecast/core'
 import { useStudioStore } from '@/store/studioStore'
 import { useEditor } from '@/hooks/useEditor'
 import { BlockItem } from '@/components/editor/BlockItem'
@@ -190,6 +191,20 @@ export default function StudioPage() {
         <div className="flex items-center gap-2 text-text-muted text-sm">
           <Loader2 size={16} className="animate-spin text-accent" />
           Loading story content...
+        </div>
+      </div>
+    )
+  }
+
+  // A second editor arrives with Comic in step 4. Until then, do not edit what we cannot open.
+  if (!resolveCastFormat(story).supported) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <div className="text-center space-y-3">
+          <p className="text-text-secondary">This Cast needs a newer version of Creator Studio.</p>
+          <button className="btn-primary" onClick={() => router.push('/dashboard')}>
+            <ArrowLeft size={14} /> Back to Dashboard
+          </button>
         </div>
       </div>
     )
