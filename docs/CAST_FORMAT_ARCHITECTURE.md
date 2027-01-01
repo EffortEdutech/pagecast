@@ -94,7 +94,7 @@ Apps reach shared code through a TypeScript path alias (`@pagecast/core`) and Ne
 
 ## 8. Order of work
 
-**Progress:** steps 0 and 1 are on `main`. Step 2 is built and awaiting review; `docs/migrations/023_cast_format.sql` has not been applied to the live database. Studio gets its own format dispatch in step 4, when a second editor exists. The `CastFormat:` source header arrives with steps 3 and 4.
+**Progress:** steps 0 and 1 are on `main`. Step 2 is built and awaiting review; `docs/migrations/023_cast_format.sql` was applied to the live database on 2027-01-01. Studio gets its own format dispatch in step 4, when a second editor exists. The `CastFormat:` source header arrives with steps 3 and 4.
 
 **First release: Novel, Language and Comic.** Bedbook follows it.
 
