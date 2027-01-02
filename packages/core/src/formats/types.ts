@@ -6,6 +6,8 @@ export type CastFormatId = 'novel' | 'language' | 'comic'
 export interface FormatBlock {
   type: BlockType
   text?: string
+  language?: string
+  characterId?: string
   formatData?: Record<string, unknown>
 }
 
@@ -17,10 +19,15 @@ export interface FormatScene {
 }
 
 export interface FormatStory {
+  languages?: { source?: { code?: string }; target?: { code?: string } }
+  level?: string
+  practiceMode?: string
+  characters?: { id: string; name?: string; language?: string }[]
   chapters: { title: string; scenes: FormatScene[] }[]
 }
 
 export interface FormatIssue {
+  /** "Chapter/Scene", or empty for a problem with the whole Cast. */
   scene: string
   message: string
 }

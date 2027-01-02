@@ -5,6 +5,10 @@ import type { CastFormat, CastFormatId } from './types'
 
 export const CAST_FORMATS: Record<CastFormatId, CastFormat> = { novel, language, comic }
 
+export function formatIssueText(issue: { scene: string; message: string }): string {
+  return issue.scene ? `${issue.scene}: ${issue.message}` : issue.message
+}
+
 export interface StoredFormat {
   castFormat?: string | null
   formatVersion?: number | null

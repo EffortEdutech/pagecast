@@ -12,6 +12,7 @@
  * All dialogue blocks are created with characterId: '' as a placeholder.
  */
 import { v4 as uuid } from 'uuid'
+import { CAST_FORMATS, formatIssueText, resolveCastFormat } from '@pagecast/core'
 import type {
   StoryBlock, NarrationBlock, DialogueBlock, ThoughtBlock,
   QuoteBlock, PauseBlock, SfxBlock
@@ -58,6 +59,7 @@ export interface ParsedBookMeta {
   language?: string
   genre?: string
   defaultNarrator?: string
+  castFormat?: string
   contentType?: 'cast' | 'language_pack'
   schemaVersion?: string
   sourceLanguage?: string
@@ -83,33 +85,22 @@ export interface ParsedImport {
 }
 
 export function validateParsedImport(parsed: ParsedImport): string[] {
-  if (parsed.meta?.contentType !== 'language_pack') return []
-  const errors: string[] = []
-  const source = parsed.meta.sourceLanguage
-  const target = parsed.meta.targetLanguage
-  if (!source) errors.push('Language Pack is missing SourceLanguage.')
-  if (!target) errors.push('Language Pack is missing TargetLanguage.')
-  if (!parsed.meta.level) errors.push('Language Pack is missing Level.')
-  if (!parsed.meta.practiceMode) errors.push('Language Pack is missing PracticeMode.')
-
-  const castBySlug = new Map((parsed.cast ?? []).map(member => [member.slug.toLowerCase(), member]))
-  for (const chapter of parsed.chapters) {
-    for (const scene of chapter.scenes) {
-      for (const block of scene.blocks) {
-        if (block.type === 'pause' || block.type === 'sfx') continue
-        if (!block.language) errors.push(`${chapter.title}/${scene.title}: spoken ${block.type} block is missing language.`)
-        const characterId = 'characterId' in block ? block.characterId : undefined
-        if (characterId) {
-          const member = castBySlug.get(characterId.toLowerCase())
-          if (!member) errors.push(`${chapter.title}/${scene.title}: block target "${characterId}" is not declared in CAST.`)
-          else if (member.language && block.language && member.language !== 'multi' && member.language !== block.language) {
-            errors.push(`${chapter.title}/${scene.title}: block language "${block.language}" does not match cast language "${member.language}" for "${characterId}".`)
-          }
-        }
-      }
+  const { meta } = parsed
+  if (meta?.castFormat) {
+    const resolved = resolveCastFormat({ castFormat: meta.castFormat })
+    if (!resolved.supported) return [`Cast Format "${meta.castFormat}" cannot be imported yet.`]
+    if (resolved.format.id === 'novel' && meta.contentType === 'language_pack') {
+      return ['CastFormat: novel does not match ContentType: language_pack.']
     }
   }
-  return errors
+  if (meta?.contentType !== 'language_pack') return []
+  return CAST_FORMATS.language.validate({
+    languages: { source: { code: meta.sourceLanguage }, target: { code: meta.targetLanguage } },
+    level: meta.level,
+    practiceMode: meta.practiceMode,
+    characters: (parsed.cast ?? []).map(member => ({ id: member.slug, name: member.name, language: member.language })),
+    chapters: parsed.chapters,
+  }).map(formatIssueText)
 }
 
 // ── Format detection ──────────────────────────────────────────────────────────
@@ -350,7 +341,7 @@ function parseCastLine(line: string): ParsedCastMember | null {
 
 /** Parses one ::PAGECAST_BOOK metadata line: "Title: Kampung Awan Club" */
 function parseMetaLine(line: string): { key: string; value: string } | null {
-  const m = line.match(/^([A-Za-z][A-Za-z \-]*):\s*(.+)$/)
+  const m = line.match(/^([A-Za-z][A-Za-z0-9 \-]*):\s*(.+)$/)
   if (!m) return null
   return { key: m[1].trim().toLowerCase(), value: m[2].trim() }
 }
@@ -467,6 +458,7 @@ function parsePageCast(text: string): { chapters: ParsedChapter[]; cast: ParsedC
           if (kv.key === 'title'             && !meta.title)           meta.title = kv.value
           else if (kv.key === 'author'       && !meta.author)          meta.author = kv.value
           else if (kv.key === 'language'     && !meta.language)        meta.language = kv.value
+          else if (kv.key === 'castformat'   && !meta.castFormat)      meta.castFormat = kv.value.toLowerCase()
           else if (kv.key === 'genre'        && !meta.genre)           meta.genre = kv.value
           else if (kv.key === 'default narrator' && !meta.defaultNarrator) meta.defaultNarrator = kv.value
           else if (kv.key === 'contenttype'    && !meta.contentType) meta.contentType = kv.value as ParsedBookMeta['contentType']
@@ -526,6 +518,10 @@ function parsePageCast(text: string): { chapters: ParsedChapter[]; cast: ParsedC
   }
 
   flush()
+  if (meta.castFormat === 'language' && !meta.contentType) meta.contentType = 'language_pack'
+  if (meta.contentType === 'language_pack' && !meta.language && meta.sourceLanguage && meta.targetLanguage) {
+    meta.language = `${meta.sourceLanguage}-${meta.targetLanguage}`
+  }
   return { chapters, cast: Array.from(castBySlug.values()), meta }
 }
 
@@ -795,6 +791,7 @@ export function formatParsedImportAsPageCastText(result: ParsedImport): string {
   ]
   if (isLanguagePack) {
     header.push(
+      'CastFormat: language',
       'ContentType: language_pack',
       `SourceLanguage: ${meta.sourceLanguage ?? ''}`,
       `TargetLanguage: ${meta.targetLanguage ?? ''}`,

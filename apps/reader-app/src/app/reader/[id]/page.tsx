@@ -1,17 +1,17 @@
 'use client'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import { resolveCastFormat, type CastFormatId } from '@pagecast/core'
+import LanguagePlayer from '@/components/formats/LanguagePlayer'
 import NovelPlayer from '@/components/formats/NovelPlayer'
 import { getStory } from '@/data/stories'
 import { fetchBook } from '@/lib/supabase/books'
 import type { Story } from '@/types'
 
-// Language Casts share the novel player until they get their own in step 3.
-const PRESENTERS: Partial<Record<CastFormatId, typeof NovelPlayer>> = {
+const PRESENTERS: Partial<Record<CastFormatId, ComponentType<{ story: Story }>>> = {
   novel: NovelPlayer,
-  language: NovelPlayer,
+  language: LanguagePlayer,
 }
 
 export default function ReaderPage() {

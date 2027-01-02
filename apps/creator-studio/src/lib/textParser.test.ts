@@ -176,8 +176,23 @@ describe('Content Contract v1 fixtures', () => {
       '[NARRATION: narrator_en | language=id]', 'Wrong language assignment.',
     ].join('\n'), 'pagecast')
     expect(validateParsedImport(result)).toEqual([
-      'Chapter 1: Test/Test: block language "id" does not match cast language "en" for "narrator_en".',
+      'CHAPTER 1: Test/SCENE 1: Test: block language "id" does not match cast language "en" for "narrator_en".',
     ])
+  })
+})
+
+describe('CastFormat header', () => {
+  const source = (header: string[]) => parseText(['::PAGECAST_BOOK', 'Title: T', ...header, '::',
+    '# CHAPTER 1: A', '## SCENE 1: B', '[NARRATION]', 'Hello.'].join('\n'), 'pagecast')
+
+  it('treats CastFormat: language as a Language Pack', () => {
+    const result = source(['CastFormat: language'])
+    expect(result.meta?.contentType).toBe('language_pack')
+    expect(validateParsedImport(result)).toContain('Language Pack is missing Level.')
+  })
+
+  it('refuses a format that cannot be opened', () => {
+    expect(validateParsedImport(source(['CastFormat: comic']))).toEqual(['Cast Format "comic" cannot be imported yet.'])
   })
 })
 

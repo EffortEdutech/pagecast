@@ -94,7 +94,11 @@ Apps reach shared code through a TypeScript path alias (`@pagecast/core`) and Ne
 
 ## 8. Order of work
 
-**Progress:** steps 0 and 1 are on `main`. Step 2 is built and awaiting review; `docs/migrations/023_cast_format.sql` was applied to the live database on 2027-01-01. Studio gets its own format dispatch in step 4, when a second editor exists. The `CastFormat:` source header arrives with steps 3 and 4.
+**Progress:** steps 0 to 2 are on `main`, and `docs/migrations/023_cast_format.sql` was applied to the live database on 2027-01-01. Step 3 is built on `feat/cast-format-language` and awaiting review. Studio gets its own editor dispatch in step 4, when a second editor exists.
+
+**Language rules** live in `packages/core/src/formats/language.ts` and run at import and at publish from the Studio editor. Import is strict. Publish lets a block without its own language use its cast member's. Publishing from the Dashboard card does not run these checks yet.
+
+**Source header:** `CastFormat: language` is read and written for Language Packs, and `CastFormat: comic` is refused until step 4. Novel export is unchanged.
 
 **First release: Novel, Language and Comic.** Bedbook follows it.
 

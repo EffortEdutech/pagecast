@@ -1,6 +1,6 @@
 'use client'
 import { useParams, useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useReaderStore } from '@/store/readerStore'
 import { ReportContentButton } from '@/components/ReportContentButton'
@@ -258,7 +258,13 @@ function findNextSceneLocation(story: Story, chapterIdx: number, sceneIdx: numbe
   return null
 }
 
-export default function NovelPlayer({ story }: { story: Story | null | undefined }) {
+interface NovelPlayerProps {
+  story: Story | null | undefined
+  /** Extra cover labels supplied by formats built on this player. */
+  coverBadges?: ReactNode
+}
+
+export default function NovelPlayer({ story, coverBadges }: NovelPlayerProps) {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
   const {
@@ -919,23 +925,7 @@ export default function NovelPlayer({ story }: { story: Story | null | undefined
             </div>
           )}
 
-          {story.contentType === 'language_pack' && (
-            <div className="flex gap-2 flex-wrap">
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-accent/80 text-white backdrop-blur-sm">
-                Language Pack
-              </span>
-              {story.languages?.source?.code && story.languages?.target?.code && (
-                <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/15 text-white/90 backdrop-blur-sm">
-                  {story.languages.source.code.toUpperCase()} → {story.languages.target.code.toUpperCase()}
-                </span>
-              )}
-              {story.level && (
-                <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/15 text-white/90 backdrop-blur-sm">
-                  {story.level}
-                </span>
-              )}
-            </div>
-          )}
+          {coverBadges}
 
           <h1 className="text-white font-bold text-4xl sm:text-5xl leading-tight">
             {story.title}

@@ -349,8 +349,8 @@ NEXT_PUBLIC_API_URL=          # Render backend URL — fill when Render is live
 | ID | Task | Status | Notes |
 |---|---|---|---|
 | CF.1 | Shared `@pagecast/core` package | ✅ | On `main` |
-| CF.2 | Format registry, data fields, Novel player behind it | 🔧 | Branch `feat/cast-format-registry`; `023_cast_format.sql` applied 2027-01-01 |
-| CF.3 | Language format | ⬜ | |
+| CF.2 | Format registry, data fields, Novel player behind it | ✅ | On `main`; `023_cast_format.sql` applied 2027-01-01 |
+| CF.3 | Language format | 🔧 | Branch `feat/cast-format-language`; live upload-to-play run still to do |
 | CF.4 | Comic editor and player | ⬜ | |
 | CF.5 | Release check across Novel, Language, Comic | ⬜ | |
 | CF.6 | Bedbook | ⬜ | After first release |

@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import { useParams, useRouter } from 'next/navigation'
+import { formatPublishIssues } from '@/lib/publishIssues'
 import { resolveCastFormat } from '@pagecast/core'
 import { useStudioStore } from '@/store/studioStore'
 import { useEditor } from '@/hooks/useEditor'
@@ -288,8 +289,9 @@ export default function StudioPage() {
 
     if (newStatus === 'published') {
       const compliance = await validateBookCompliance(bookId)
-      if (!compliance.ok) {
-        setComplianceIssues(compliance.issues)
+      const formatIssues = formatPublishIssues(story)
+      if (!compliance.ok || formatIssues.length > 0) {
+        setComplianceIssues([...formatIssues, ...(compliance.ok ? [] : compliance.issues)])
         setShowComplianceGate(true)
         setPublishing(false)
         return
